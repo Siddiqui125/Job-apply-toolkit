@@ -2,7 +2,7 @@
 *.pdf
 *_Resume*.docx
 *_Resume*.pdf
-Umer_Siddiqui*.docx
+*Umer_Siddiqui*.docx
 *tailored*.docx
 *Cover Letter*.docx
 *.txt
@@ -16,6 +16,7 @@ jobs_found*.csv
 # Configuration with personal details
 config.yaml
 config.local.yaml
+personal.yaml
 
 # Virtual Environment
 venv/

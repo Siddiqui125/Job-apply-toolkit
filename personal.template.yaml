@@ -1,0 +1,40 @@
+# ─────────────────────────────────────────────────────────────
+#  Personal Profile Template for Resume Tailoring
+#  Copy this to personal.yaml and fill in your details
+#  ─────────────────────────────────────────────────────────────
+
+name: "YOUR_FULL_NAME"
+phone: "YOUR_PHONE"
+location: "YOUR_CITY, STATE"
+email: "YOUR_EMAIL"
+linkedin: "https://linkedin.com/in/yourprofile"
+github: "https://github.com/yourprofile"
+
+target_role: "Senior Android Engineer"
+
+years_experience: "5"
+android_years: "4"
+
+summary: "Android Engineer with 5 years experience (4+ years Kotlin/Android). Expert in MVVM, Coroutines, Jetpack Compose, Carrier SDK integration, and automated testing. Strong background in scalable mobile architecture and cross-functional delivery."
+
+experience:
+  - company: "YOUR_CURRENT_COMPANY"
+    role: "YOUR_CURRENT_ROLE"
+    dates: "START_YEAR–Present"
+    users_served: "10M+"
+    crash_reduction: "40%"
+    build_improvement: "25%"
+    test_count: "100+"
+    test_coverage: "85%"
+    startup_improvement: "35%"
+    memory_improvement: "20%"
+    mentees: "3"
+    bullets:
+      - "Led Android development for carrier-integrated apps serving 10M+ users across AT&T, Verizon, T-Mobile networks"
+      - "Architected MVVM + Coroutines + Room stack reducing crash rate by 40% and build times by 25%"
+      - "Integrated Carrier SDKs (AT&T, Verizon, T-Mobile) for RCS messaging, VoLTE, and network optimization features"
+      - "Built 100+ Espresso UI tests achieving 85% coverage; integrated into CI/CD pipeline"
+      - "Mentored 3 junior engineers; established code review standards and architecture guidelines"
+      - "Collaborated with UX/Product on Jetpack Compose migration for next-gen UI components"
+
+education: "YOUR_DEGREE, YOUR_UNIVERSITY (YEAR)"
