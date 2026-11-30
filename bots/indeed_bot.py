@@ -1,0 +1,263 @@
+"""
+Indeed Bot — Applies to jobs via Indeed Smart Apply / Easy Apply.
+Adapted from job-auto-apply project.
+"""
+
+import asyncio
+import logging
+from playwright.async_api import Page, TimeoutError as PlaywrightTimeout
+from core.base_bot import BaseBot
+from core.qa_engine import QAEngine
+
+logger = logging.getLogger(__name__)
+
+HOME_URL = "https://www.indeed.com/"
+LOGIN_URL = "https://secure.indeed.com/auth?hl=en_US&co=US"
+JOBS_URL  = "https://www.indeed.com/jobs?q={keywords}&l={location}&fromage=7&iafilter=1"
+
+
+class IndeedBot(BaseBot):
+    def __init__(self, config: dict):
+        super().__init__(config, "indeed")
+        self.search = config.get("job_search", {})
+        self.qa     = QAEngine(config)
+
+    # ── Auth ──────────────────────────────────────────────────
+
+    async def login(self):
+        await self.wait_for_manual_login(
+            login_url=LOGIN_URL,
+            indicator_selector="a[href*='resume'], .gnav-logged-in, #indeed-ia-header",
+            platform="Indeed",
+        )
+
+    # ── Main run loop ─────────────────────────────────────────
+
+    async def run(self):
+        """Run the bot using JobSpy-discovered URLs."""
+        await self.start()
+        await self.login()
+
+        # Get job URLs from config (passed by main)
+        job_urls = self.config.get("_job_urls", {}).get("indeed", [])
+
+        if not job_urls:
+            logger.warning("[Indeed] No job URLs provided. Falling back to search.")
+            await self._run_search_fallback()
+        else:
+            await self._apply_to_urls(job_urls)
+
+        logger.info(f"[Indeed] ---- Session complete. Applied: {self.applied_count} ----")
+        await self.stop()
+
+    async def _run_search_fallback(self):
+        """Fallback: search Indeed directly (original behavior)."""
+        keywords = self.search.get("keywords", "Software Engineer")
+        location = self.search.get("location", "San Francisco, CA")
+        url = JOBS_URL.format(
+            keywords=keywords.replace(" ", "+"),
+            location=location.replace(" ", "+"),
+        )
+        await self.page.goto(url, wait_until="domcontentloaded")
+        await self.sleep(3, 5)
+
+        while self.applied_count < self.max_applications:
+            await self.sleep(2, 3)
+            cards = await self.page.locator(
+                "div.job_seen_beacon, .resultContent, [data-testid='slider_item']"
+            ).all()
+            if not cards:
+                logger.info("[Indeed] No job cards found.")
+                break
+
+            for card in cards:
+                if self.applied_count >= self.max_applications:
+                    break
+                try:
+                    easy_apply = card.locator(
+                        "text=Easily apply, text=Easy Apply"
+                    )
+                    if not await easy_apply.count():
+                        continue
+                    title = card.locator("h2 a, .jobTitle a").first
+                    await title.click()
+                    await self.sleep(2, 4)
+                    await self._apply()
+                except Exception as e:
+                    logger.warning(f"[Indeed] Skipping card: {e}")
+
+            if not await self._next_page():
+                break
+
+    async def _apply_to_urls(self, job_urls: list):
+        """Apply to specific job URLs from JobSpy."""
+        logger.info(f"[Indeed] Applying to {len(job_urls)} job URLs from JobSpy")
+
+        for i, url in enumerate(job_urls):
+            if self.applied_count >= self.max_applications:
+                logger.info(f"[Indeed] Reached max applications ({self.max_applications}). Stopping.")
+                break
+
+            try:
+                logger.info(f"[Indeed] [{i+1}/{len(job_urls)}] Visiting: {url}")
+                await self.page.goto(url, wait_until="domcontentloaded")
+                await self.sleep(3, 5)
+
+                # Check for Easy Apply / Apply Now button
+                await self._apply()
+
+            except Exception as e:
+                logger.warning(f"[Indeed] Error on job {i+1}: {e}")
+
+    # ── Apply flow ────────────────────────────────────────────
+
+    async def _apply(self):
+        # Indeed Apply button selectors - common variants
+        apply_selectors = [
+            "button:has-text('Apply now')",
+            "button:has-text('Apply on')",
+            "button:has-text('Easily apply')",
+            ".ia-IndeedApplyButton",
+            "button[id*='indeedApplyButton']",
+            "span.indeed-apply-button"
+        ]
+
+        apply_btn = None
+        for sel in apply_selectors:
+            candidate = self.page.locator(sel).first
+            try:
+                if await candidate.count() > 0:
+                    await candidate.wait_for(timeout=3000)
+                    apply_btn = candidate
+                    break
+            except Exception:
+                continue
+
+        if not apply_btn:
+            logger.info("[Indeed] No Apply button found — skipping.")
+            return
+
+        # Playwright handles new tab natively
+        try:
+            async with self.context.expect_page(timeout=5000) as new_page_info:
+                await apply_btn.click()
+            new_page = await new_page_info.value
+            await new_page.wait_for_load_state("domcontentloaded")
+            await self._fill_form(new_page)
+            if not new_page.is_closed():
+                await new_page.close()
+        except Exception as e:
+            logger.debug(f"[Indeed] Failed to open new tab or form is inline: {e}")
+            # Try filling form on the same page as fallback
+            await self._fill_form(self.page)
+
+    async def _fill_form(self, page: Page):
+        resume = self.config["personal"].get("resume_path", "")
+        max_steps = 10
+
+        for _ in range(max_steps):
+            await asyncio.sleep(1.5)
+
+            # Resume upload
+            if resume:
+                upload = page.locator("input[type='file']").first
+                if await upload.count():
+                    try:
+                        await upload.set_input_files(resume)
+                        await asyncio.sleep(1)
+                    except Exception:
+                        pass
+
+            # Text / number / textarea
+            for inp in await page.locator(
+                "input[type='text'], input[type='number'], textarea"
+            ).all():
+                try:
+                    if await inp.input_value():
+                        continue
+                    label = await self._get_label(page, inp)
+                    answer = self.qa.answer(label)
+                    if answer:
+                        await inp.fill("")
+                        await inp.type(answer, delay=50)
+                except Exception:
+                    pass
+
+            # Selects
+            for sel in await page.locator("select").all():
+                try:
+                    label  = await self._get_label(page, sel)
+                    answer = self.qa.answer(label)
+                    opts   = await sel.locator("option").all_inner_texts()
+                    match  = next((o for o in opts if answer.lower() in o.lower()), None)
+                    if match:
+                        await sel.select_option(label=match)
+                except Exception:
+                    pass
+
+            # Radios
+            for radio in await page.locator("input[type='radio']").all():
+                try:
+                    if await radio.is_checked():
+                        continue
+                    rid = await radio.get_attribute("id")
+                    label_el = page.locator(f"label[for='{rid}']")
+                    label_text = await label_el.inner_text()
+                    fieldset = radio.locator("xpath=ancestor::fieldset").first
+                    q_text = await fieldset.locator("legend").inner_text()
+                    answer = self.qa.answer(q_text)
+                    if answer.lower() in label_text.lower():
+                        await radio.click()
+                except Exception:
+                    pass
+
+            # Submit
+            submit = page.locator(
+                "button:has-text('Submit your application'), "
+                "button:has-text('Submit application')"
+            ).first
+            if await submit.count():
+                await submit.click()
+                await asyncio.sleep(2)
+                self.applied_count += 1
+                logger.info(f"[Indeed] Applied! Total: {self.applied_count}")
+                return
+
+            # Next / Continue
+            continued = False
+            for label in ["Continue", "Next", "Review your application"]:
+                btn = page.locator(f"button:has-text('{label}')").first
+                if await btn.count():
+                    await btn.click()
+                    await asyncio.sleep(1.5)
+                    continued = True
+                    break
+            if not continued:
+                logger.warning("[Indeed] Could not progress form — skipping.")
+                return
+
+    async def _get_label(self, page: Page, element) -> str:
+        try:
+            el_id = await element.get_attribute("id")
+            if el_id:
+                label = page.locator(f"label[for='{el_id}']")
+                if await label.count():
+                    return (await label.inner_text()).strip()
+        except Exception:
+            pass
+        for attr in ("placeholder", "aria-label", "name"):
+            try:
+                val = await element.get_attribute(attr)
+                if val:
+                    return val.strip()
+            except Exception:
+                pass
+        return ""
+
+    async def _next_page(self) -> bool:
+        btn = self.page.locator("a[data-testid='pagination-page-next']").first
+        if await btn.count():
+            await btn.click()
+            await self.sleep(3, 5)
+            return True
+        return False

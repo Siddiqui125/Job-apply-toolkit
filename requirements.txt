@@ -1,0 +1,9 @@
+# Core dependencies
+jobspy>=0.31.0
+playwright>=1.40.0
+pyyaml>=6.0
+colorlog>=6.8.0
+pandas>=2.0.0
+
+# For async operations
+asyncio

@@ -1,0 +1,53 @@
+# Personal & Sensitive Files
+*.pdf
+*_Resume*.docx
+*_Resume*.pdf
+Umer_Siddiqui*.docx
+*tailored*.docx
+*Cover Letter*.docx
+*.txt
+!README.md
+!requirements.txt
+
+# Application Tracker (contains personal job data)
+application_tracker*.xlsx
+jobs_found*.csv
+
+# Configuration with personal details
+config.yaml
+config.local.yaml
+
+# Virtual Environment
+venv/
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Browser Profiles
+profile/
+
+# Agent Skill Output (personal)
+agent_skill/resumes/*.docx
+agent_skill/cover_letters/*.docx
+agent_skill/cover_letters/*.txt

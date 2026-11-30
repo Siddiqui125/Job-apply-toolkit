@@ -1,0 +1,64 @@
+# ─────────────────────────────────────────────────────────────
+#  Job Search + Apply Combo — Configuration Template
+#  Copy this to config.yaml and fill in your details
+#  ─────────────────────────────────────────────────────────────
+
+personal:
+  name: "YOUR_FULL_NAME"
+  phone: "YOUR_PHONE"
+  location: "YOUR_CITY, STATE"
+  resume_path: "ABSOLUTE_PATH_TO_YOUR_RESUME.pdf"
+  years_of_experience: "YOUR_YEARS"
+  current_role: "YOUR_CURRENT_ROLE"
+  current_company: "YOUR_CURRENT_COMPANY"
+  expected_salary: "MARKET_RATE_OR_RANGE"
+  notice_period: "YOUR_NOTICE_PERIOD"
+  gender: "Male"  # Male / Female / Prefer not to say
+  linkedin_url: "https://linkedin.com/in/yourprofile"
+  portfolio_url: "https://github.com/yourprofile"
+
+# ── Job Search Preferences (JobSpy) ───────────────────────────
+job_search:
+  search_terms:
+    - "Android Developer"
+    - "Mobile Engineer"
+    - "Kotlin Developer"
+    - "Senior Android Engineer"
+    - "Staff Android Engineer"
+  location: "YOUR_CITY, STATE"
+  remote: false
+  results_wanted: 20
+  hours_old: 168
+  platforms:
+    - linkedin
+    - indeed
+    - zip_recruiter
+    - glassdoor
+  # proxy: "http://YOUR_PROXY_HOST:PORT"
+
+# ── Application Preferences (job-auto-apply) ──────────────────
+application:
+  max_applications: 30
+  platforms:
+    - linkedin
+    - indeed
+
+# ── Screening Question Answers ────────────────────────────────
+answers:
+  "years of experience": "YOUR_YEARS"
+  "android experience": "YOUR_ANDROID_YEARS"
+  "kotlin experience": "YOUR_KOTLIN_YEARS"
+  "notice period": "YOUR_NOTICE_PERIOD"
+  "expected salary": "MARKET_RATE_OR_RANGE"
+  "current salary": "CONFIDENTIAL"
+  "willing to relocate": "Yes"
+  "work from office": "Yes"
+  "immediate joiner": "No"
+  "us citizen": "Yes"
+  "require sponsorship": "No"
+  "highest qualification": "Bachelor's"
+  "degree": "YOUR_DEGREE"
+  "university": "YOUR_UNIVERSITY"
+  "graduation year": "YOUR_GRAD_YEAR"
+  "certifications": "YOUR_CERTS"
+  "languages known": "English, Kotlin, Java, Python"
