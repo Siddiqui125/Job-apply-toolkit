@@ -1,0 +1,112 @@
+# ─────────────────────────────────────────────────────────────
+#  Career-Ops Style Profile Configuration Template
+#  Copy this to config/profile.yml and fill in your details
+#  ─────────────────────────────────────────────────────────────
+
+candidate:
+  name: "YOUR_FULL_NAME"
+  email: "YOUR_EMAIL"
+  phone: "YOUR_PHONE"
+  location: "YOUR_CITY, STATE"
+  linkedin: "https://linkedin.com/in/yourprofile"
+  github: "https://github.com/yourprofile"
+  # photo: ""  # Optional, opt-in, default empty for US/UK markets
+
+target_roles:
+  primary: "Senior Android Engineer"
+  archetypes:
+    - name: "Senior Android Engineer"
+      fit: "primary"       # primary | secondary | adjacent
+    - name: "Mobile Platform Engineer"
+      fit: "secondary"
+    - name: "Staff Android Engineer"
+      fit: "adjacent"
+    - name: "Mobile Architect"
+      fit: "adjacent"
+
+narrative:
+  headline: "Android Engineer with 5+ years building scalable mobile platforms (10M+ users)"
+  exit_story: "Looking for greater ownership of mobile platform architecture and engineering excellence culture"
+  superpowers:
+    - "Kotlin/Coroutines/Compose expertise at scale (10M+ users)"
+    - "Modularization & clean architecture leadership"
+    - "Developer experience & platform engineering"
+    - "Engineering standards & mentorship"
+  proof_points:
+    - "Reduced crash rates 40% via MVVM + Coroutines + Room + Compose"
+    - "Improved startup 35%, memory 20% via Baseline Profiles"
+    - "Built 100+ Espresso tests (85% coverage) in CI/CD"
+    - "Mentored 3 engineers; established architecture standards"
+    - "Led Compose migration with Material3 design system"
+
+compensation:
+  target_range: "$180k-$230k"
+  minimum: "$160k"                    # Walk-away number
+  location_flexibility: "NYC Metro, NJ, Remote"
+
+authorization:
+  country: "US"
+  city: "Elmwood Park"
+  visa_status: "citizen"              # citizen | green_card | h1b | opt | needs_sponsorship
+  authorized_in: ["US"]
+  needs_sponsorship: false
+
+dealbreakers:
+  - "needs_sponsorship: true"
+  - "location: not_remote AND NOT IN [NJ, NY, NYC, Remote]"
+  - "role: iOS-only"
+
+cv_settings:
+  output_format: "html"               # html | latex | text
+  # template: "templates/cv.html"     # Optional custom template
+  max_pages: 2
+  locked_sections: []                 # Sections not to rewrite
+
+culture_screen:
+  require: []                         # e.g., ["remote-first", "engineering-excellence"]
+  deprioritize_if_absent: false       # Cap culture score at 2/5 if criteria absent
+
+cover_letter:
+  notice_period_days: 14
+  primary_domain: "android"
+  language_learning:
+    - language: "Spanish"
+      level: "conversational"
+
+contact_preferences:
+  preferred_channel: "email"          # email | phone | either
+  note: "Prefer email for initial contact"
+
+ai_disclosure:
+  enabled: false
+  # text: "This application was prepared with AI assistance and reviewed by the candidate."
+
+pipeline:
+  triage_threshold: 3.5              # Score threshold for full evaluation (1-5)
+  triage_min_urls: 5                 # Minimum URLs to trigger triage pass
+  auto_pdf_score_threshold: 4.0      # Only generate PDF if score >= this
+  prescore:
+    enabled: false                   # Zero-token heuristic pre-score gate
+    gate_threshold: 3.0              # Pre-score threshold to proceed to triage
+
+evidence_freshness:
+  enabled: true
+  max_age_days: 30                   # Warn if evidence older than this
+  min_new_merged_prs: 5              # Warn if fewer than this many new merged PRs
+
+re_apply_windows:
+  # "Company Name":
+  #   same_role_days: 180
+  #   cross_role_bucket: "any"
+  #   last_apply_date: "2024-01-15"
+
+# ─────────────────────────────────────────────────────────────
+#  Notes:
+#  - Copy this file to config/profile.yml and fill in your details
+#  - config/profile.yml is gitignored (contains personal data)
+#  - All paths relative to project root
+#  - Salary in USD unless otherwise noted
+#  - Location flexibility: "NYC Metro, NJ, Remote" format
+#  - visa_status: citizen | green_card | h1b | opt | needs_sponsorship
+#  - archetype fit: primary | secondary | adjacent
+# ─────────────────────────────────────────────────────────────
