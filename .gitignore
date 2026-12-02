@@ -51,4 +51,5 @@ profile/
 # Agent Skill Output (personal)
 agent_skill/resumes/*.docx
 agent_skill/cover_letters/*.docx
-agent_skill/cover_letters/*.txtinterview_questions.py
+agent_skill/cover_letters/*.txt
+interview_questions.py
