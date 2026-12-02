@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Job Discovery Script — Multi-platform search (LinkedIn, Indeed, Glassdoor, ZipRecruiter).
+Job Discovery Script - Multi-platform search (LinkedIn, Indeed, Glassdoor, ZipRecruiter).
 Exports to CSV + updates single master application tracker Excel.
 Skips jobs already in the tracker (by Job URL).
 Supports multiple search terms from config.yaml.

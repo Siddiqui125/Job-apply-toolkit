@@ -87,7 +87,7 @@ def generate_tailored_content(job_description: str, profile: dict) -> str:
         bullets.append("• Implemented robust data layer with Retrofit + Room + Coroutines for seamless offline/online sync across carrier network transitions")
 
     if keywords.get("carrier"):
-        bullets.append(f"• Integrated Carrier SDKs (AT&T, Verizon, T-Mobile) for RCS messaging, VoLTE, and network optimization — deep telecom domain expertise")
+        bullets.append(f"• Integrated Carrier SDKs (AT&T, Verizon, T-Mobile) for RCS messaging, VoLTE, and network optimization - deep telecom domain expertise")
 
     if keywords.get("testing"):
         bullets.append(f"• Built {test_count} Espresso UI tests ({test_coverage} coverage) integrated into CI/CD pipeline; reduced regression bugs by 60%")
@@ -105,7 +105,7 @@ def generate_tailored_content(job_description: str, profile: dict) -> str:
         bullets.append(f"• Mentored {mentees} junior engineers; defined architecture standards, code review processes, and onboarding documentation")
 
     if not bullets:
-        bullets.append(f"• {years} years Android development ({android_years} years Kotlin at {company}) — MVVM, Coroutines, Jetpack Compose, Carrier SDKs, Testing")
+        bullets.append(f"• {years} years Android development ({android_years} years Kotlin at {company}) - MVVM, Coroutines, Jetpack Compose, Carrier SDKs, Testing")
         bullets.append(f"• Led carrier-integrated apps (AT&T, Verizon, T-Mobile) serving {users} users; reduced crashes {crash_reduction}, improved build times {build_improvement}")
         bullets.append(f"• Built {test_count} Espresso tests ({test_coverage} coverage); CI/CD pipeline integration; mentored junior engineers")
 
@@ -123,7 +123,7 @@ def generate_tailored_content(job_description: str, profile: dict) -> str:
 
     cover = f"""Dear Hiring Team,
 
-I'm writing to express my interest in the {target_role} position. With {years} years of Android development experience ({android_years} years in Kotlin at {company}), I've built carrier-integrated applications serving {users} users across AT&T, Verizon, and T-Mobile networks — experience that directly aligns with your mobile engineering needs.
+I'm writing to express my interest in the {target_role} position. With {years} years of Android development experience ({android_years} years in Kotlin at {company}), I've built carrier-integrated applications serving {users} users across AT&T, Verizon, and T-Mobile networks - experience that directly aligns with your mobile engineering needs.
 
 At {company}, I:
 • Architected MVVM + Coroutines + Room + Jetpack Compose stacks reducing crash rates by {crash_reduction}

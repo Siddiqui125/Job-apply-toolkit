@@ -221,3 +221,4 @@ python tailor_today.py --count 5
 4. **Master Tracker = single source of truth** — Contains all jobs + `Date Added` column
 5. **Templates only in repo** — `config.template.yaml`, `personal.template.yaml`, `config/profile.example.yml` are the only configs in git
 6. **Status workflow** — Not Applied → Tailored → Applied → Interviewing → Offer/Rejected
+7. **NO em-dashes (—) in resumes/cover letters** — Use regular hyphens (-) or colons (:) instead. Em-dashes are a telltale AI signature that signals automated content to recruiters and ATS systems.

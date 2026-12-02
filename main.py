@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Job Search + Apply Combo — Unified async launcher
+Job Search + Apply Combo - Unified async launcher
 1. Uses JobSpy to search LinkedIn, Indeed, ZipRecruiter, Glassdoor
 2. Feeds job URLs to application bots (LinkedIn Easy Apply, Indeed Smart Apply)
 """
@@ -104,7 +104,7 @@ async def main():
             bot = IndeedBot(config)
             tasks.append(bot.run())
         else:
-            logging.warning(f"Unknown platform: {platform} — skipping")
+            logging.warning(f"Unknown platform: {platform} - skipping")
 
     if tasks:
         await asyncio.gather(*tasks, return_exceptions=True)
